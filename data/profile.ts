@@ -7,6 +7,7 @@
 export const profile = {
   name: "Shaik Dawood Ahmed",
   shortName: "Dawood",
+  photo: "/dawood.jpg",
   firstName: "DAWOOD",
   lastName: "AHMED",
   location: "Bengaluru, India",

@@ -1,10 +1,26 @@
 "use client";
 
-import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { profile, services } from "@/data/profile";
-import Magnetic from "./Magnetic";
-import Reveal, { SectionHead } from "./Reveal";
+import SectionHead from "./SectionHead";
+
+/** True once the element has scrolled into view. */
+function useSeen(ref: React.RefObject<HTMLElement | null>) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setSeen(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "0px 0px -100px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return seen;
+}
 
 type Line = { kind: "cmd" | "out"; text: string; href?: string };
 
@@ -24,9 +40,13 @@ const LINES: Line[] = [
 
 function Terminal() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useSeen(ref);
   const [lineIdx, setLineIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setLineIdx(LINES.length);
+  }, []);
 
   useEffect(() => {
     if (!inView || lineIdx >= LINES.length) return;
@@ -50,7 +70,7 @@ function Terminal() {
   }, [inView, lineIdx, charIdx]);
 
   return (
-    <div className="card terminal" ref={ref}>
+    <div className="panel terminal" ref={ref}>
       <div className="terminal-bar">
         <i />
         <i />
@@ -107,13 +127,13 @@ function ContactForm() {
   };
 
   return (
-    <form className="card contact-form" onSubmit={submit}>
+    <form className="panel contact-form" onSubmit={submit}>
       <div className="field">
         <label htmlFor="cf-name">Your name</label>
-        <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Variant name" required />
+        <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" required />
       </div>
       <div className="field">
-        <label htmlFor="cf-topic">Which universe?</label>
+        <label htmlFor="cf-topic">Topic</label>
         <select id="cf-topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
           <option>Operations / Onboarding</option>
           {services.map((s) => (
@@ -122,20 +142,16 @@ function ContactForm() {
         </select>
       </div>
       <div className="field">
-        <label htmlFor="cf-msg">Transmission</label>
+        <label htmlFor="cf-msg">Message</label>
         <textarea id="cf-msg" value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Tell me about the project…" required />
       </div>
       <div className="contact-links">
-        <Magnetic>
-          <button type="submit" className="btn btn-primary">
-            Send transmission →
-          </button>
-        </Magnetic>
-        <Magnetic>
-          <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn ↗
-          </a>
-        </Magnetic>
+        <button type="submit" className="btn btn-primary">
+          Send message →
+        </button>
+        <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+          LinkedIn ↗
+        </a>
       </div>
     </form>
   );
@@ -146,21 +162,21 @@ export default function Contact() {
     <section className="section" id="contact">
       <div className="container">
         <SectionHead
-          eyebrow="Open a channel"
+          tag="Contact"
           title={
             <>
               Let&apos;s build something <em>across timelines</em>
             </>
           }
-          sub="Hiring for operations and onboarding, or need an event run, a video cut, a brand designed or your socials handled? Send a transmission."
+          sub="Hiring for operations and onboarding, or need an event run, a video cut, a brand designed or your socials handled? Send a message."
         />
         <div className="contact-grid">
-          <Reveal>
+          <div className="reveal">
             <Terminal />
-          </Reveal>
-          <Reveal delay={0.15}>
+          </div>
+          <div className="reveal" style={{ transitionDelay: "120ms" }}>
             <ContactForm />
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

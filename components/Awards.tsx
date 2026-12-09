@@ -1,49 +1,41 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { awards, education } from "@/data/profile";
 import { MedalIcon } from "./icons";
-import Reveal, { SectionHead } from "./Reveal";
+import SectionHead from "./SectionHead";
 
 export default function Awards() {
   return (
     <section className="section" id="awards">
       <div className="container">
         <SectionHead
-          eyebrow="Commendations"
+          amber
+          tag="Recognition"
           title={
             <>
-              Recognised <span className="amber">across timelines</span>
+              Awards & <span className="amber">education</span>
             </>
           }
         />
         <div className="awards-grid">
           {awards.map((a, i) => (
-            <motion.div
-              key={a.title}
-              className="card award"
-              initial={{ opacity: 0, y: 50, rotate: i % 2 ? 3 : -3 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
-              whileHover={{ scale: 1.03 }}
-            >
+            <div key={a.title} className="panel panel-hover award reveal" style={{ transitionDelay: `${i * 70}ms` }}>
               <MedalIcon />
               <h3>{a.title}</h3>
               <span className="mono">
                 {a.org} · {a.date}
               </span>
-            </motion.div>
+            </div>
           ))}
         </div>
-        <Reveal className="card edu-card" delay={0.1}>
+        <div className="panel edu-card reveal">
           <div>
-            <span className="eyebrow">Education</span>
-            <h3 style={{ marginTop: 10 }}>{education.degree}</h3>
-            <p style={{ color: "var(--muted)", marginTop: 6 }}>{education.school}</p>
+            <span className="tag">Education</span>
+            <h3>{education.degree}</h3>
+            <p className="muted" style={{ marginTop: 4 }}>
+              {education.school}
+            </p>
           </div>
           <span className="chip">{education.period}</span>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

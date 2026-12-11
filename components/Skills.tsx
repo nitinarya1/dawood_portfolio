@@ -2,37 +2,28 @@ import { skills } from "@/data/profile";
 import SectionHead from "./SectionHead";
 
 const GROUPS = [
-  { title: "Operations · 09–17", items: skills.operations, color: "var(--green)", chip: "green" },
-  { title: "Creative · after hours", items: skills.creative, color: "var(--amber)", chip: "amber" },
+  { title: "Prime timeline · operations", items: skills.operations, color: "var(--green)", ink: "#ffffff", tilt: -0.6 },
+  { title: "Branched timeline · creative", items: skills.creative, color: "var(--gold)", ink: "#1b1206", tilt: 0.6 },
 ];
 
 export default function Skills() {
   return (
     <section className="section" id="skills">
-      <div className="container">
-        <SectionHead
-          tag="Toolkit"
-          title={
-            <>
-              Skills from <em>both</em> timelines
-            </>
-          }
-        />
+      <div className="wrap">
+        <SectionHead num="04" title="Powers" kicker="Tricks from both timelines" />
         <div className="skills-grid">
           {GROUPS.map((g, k) => (
             <div
               key={g.title}
-              className="panel skill-group reveal"
-              style={{ ["--c" as string]: g.color, transitionDelay: `${k * 80}ms` }}
+              className="panel skill-box reveal"
+              style={{ ["--c" as string]: g.color, ["--c-ink" as string]: g.ink, transform: `rotate(${g.tilt}deg)`, transitionDelay: `${k * 80}ms` }}
             >
-              <h3>{g.title}</h3>
-              <div>
+              <h3 className="caps strip">{g.title}</h3>
+              <ul className="halftone">
                 {g.items.map((s) => (
-                  <span key={s} className={`chip ${g.chip}`}>
-                    {s}
-                  </span>
+                  <li key={s}>{s}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

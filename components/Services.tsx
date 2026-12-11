@@ -2,42 +2,50 @@ import { services } from "@/data/profile";
 import { ServiceIcon } from "./icons";
 import SectionHead from "./SectionHead";
 
+const HEADS = [
+  { c: "var(--gold)", ink: "#1b1206" },
+  { c: "var(--green)", ink: "#ffffff" },
+  { c: "var(--panel-2)", ink: "var(--ink)" },
+];
+const TILT = [-0.8, 0.6, -0.4, 0.8, -0.6, 0.5];
+
 export default function Services() {
   return (
-    <section className="section" id="universes">
-      <div className="container">
-        <SectionHead
-          amber
-          tag="The creative side"
-          title={
-            <>
-              Six universes. <span className="amber">One variant.</span>
-            </>
-          }
-          sub="The side hustle runs with the same mindset as the day job: clear scope, clean hand-offs, on-time delivery."
-        />
-        <div className="services-grid">
+    <section className="section" id="after-hours">
+      <div className="wrap">
+        <SectionHead num="03" title="Mischief After Hours" kicker="Six side gigs, one variant" />
+        <div className="grid-3">
           {services.map((s, i) => (
-            <article key={s.key} className="panel panel-hover svc reveal" style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
-              <div className="svc-head">
-                <div className="svc-icon">
+            <article
+              key={s.key}
+              className="panel panel-hover svc reveal"
+              style={{
+                ["--c" as string]: HEADS[i % 3].c,
+                ["--c-ink" as string]: HEADS[i % 3].ink,
+                transform: `rotate(${TILT[i % TILT.length]}deg)`,
+                transitionDelay: `${(i % 3) * 70}ms`,
+              }}
+            >
+              <div className="strip">
+                <span className="svc-icon">
                   <ServiceIcon k={s.key} />
-                </div>
-                <span className="svc-uni">UNIVERSE {s.universe}</span>
+                </span>
+                <h3 className="caps">{s.name}</h3>
               </div>
-              <h3>{s.name}</h3>
-              <p>{s.blurb}</p>
-              <ul className="svc-list">
-                {s.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              <div className="svc-tools">
-                {s.tools.map((t) => (
-                  <span className="chip" key={t}>
-                    {t}
-                  </span>
-                ))}
+              <div className="svc-body">
+                <p>{s.blurb}</p>
+                <ul className="svc-list">
+                  {s.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+                <div className="chips">
+                  {s.tools.map((t) => (
+                    <span className="chip" key={t}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}

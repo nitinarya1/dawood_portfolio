@@ -18,43 +18,28 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: "pr", label: "PR" },
 ];
 
-/** Deterministic cover art so each case file looks distinct without an image. */
-function artFor(id: string, category: ServiceKey) {
-  let h = 0;
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const r = (n: number) => ((h >> n) & 0xff) / 255;
-  const palettes: Record<ServiceKey, [string, string, string]> = {
-    events: ["#2fbf71", "#e8952a", "#0b1a12"],
-    video: ["#e8952a", "#d1553a", "#170e07"],
-    design: ["#2fbf71", "#2aa8a0", "#08140f"],
-    photo: ["#e0b45a", "#2fbf71", "#14110a"],
-    social: ["#6cc23a", "#2a9fc9", "#071312"],
-    pr: ["#e8952a", "#2fbf71", "#15100a"],
-  };
-  const [a, b, base] = palettes[category];
-  const x1 = Math.round(r(0) * 70 + 15);
-  const y1 = Math.round(r(8) * 70 + 15);
-  const x2 = Math.round(r(16) * 70 + 15);
-  return [
-    `radial-gradient(circle at ${x1}% ${y1}%, ${a}aa 0%, transparent 45%)`,
-    `radial-gradient(circle at ${x2}% ${100 - y1}%, ${b}88 0%, transparent 50%)`,
-    base,
-  ].join(",");
-}
+const COVER: Record<ServiceKey, { c: string; icon: string }> = {
+  events: { c: "var(--gold)", icon: "#1b1206" },
+  video: { c: "var(--green)", icon: "#ffffff" },
+  design: { c: "var(--panel-2)", icon: "var(--ink)" },
+  photo: { c: "var(--gold)", icon: "#1b1206" },
+  social: { c: "var(--green)", icon: "#ffffff" },
+  pr: { c: "var(--panel-2)", icon: "var(--ink)" },
+};
+
+const serviceName = (k: ServiceKey) => services.find((s) => s.key === k)?.name ?? k;
 
 function Cover({ c }: { c: CaseFile }) {
+  const look = COVER[c.category];
   return (
-    <div className="case-art" style={c.image ? undefined : { background: artFor(c.id, c.category) }}>
+    <div className="case-cover" style={{ ["--c" as string]: look.c, color: look.icon }}>
       {c.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={c.image} alt="" />
+        <img src={c.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       ) : (
-        <span className="glyph">
-          <ServiceIcon k={c.category} />
-        </span>
+        <ServiceIcon k={c.category} />
       )}
-      <span className="case-uni">{services.find((s) => s.key === c.category)?.universe}</span>
-      <span className="case-id">{c.id}</span>
+      <span className="caption">File {c.id}</span>
     </div>
   );
 }
@@ -73,16 +58,8 @@ export default function CaseFiles() {
 
   return (
     <section className="section" id="cases">
-      <div className="container">
-        <SectionHead
-          tag="Case files"
-          title={
-            <>
-              Work from <em>every</em> universe
-            </>
-          }
-          sub="Filter by type and open a file for the details."
-        />
+      <div className="wrap">
+        <SectionHead num="05" title="Case Files" kicker="The kind of briefs I take on" />
 
         <div className="reveal">
           <div className="tabs" role="tablist" aria-label="Filter case files">
@@ -95,45 +72,50 @@ export default function CaseFiles() {
 
           <div className="cases-grid">
             {list.map((c) => (
-              <button key={`${filter}-${c.id}`} className="panel panel-hover case" onClick={() => setOpen(c)}>
+              <button key={`${filter}-${c.id}`} className="panel panel-hover case pop" onClick={() => setOpen(c)}>
                 <Cover c={c} />
                 <div className="case-body">
-                  <span className="case-meta">{c.meta}</span>
-                  <h3>{c.title}</h3>
-                  <p>{c.summary}</p>
+                  <span className="caps case-meta">
+                    {serviceName(c.category)} · {c.meta}
+                  </span>
+                  <h3 className="comic">{c.title}</h3>
+                  <p className="muted">{c.summary}</p>
                 </div>
               </button>
             ))}
           </div>
+
+          <p className="cases-note">
+            <span className="caps">Got a brief like these? </span>
+            <a href="#contact" className="link-pop">
+              Tell me about it
+            </a>
+          </p>
         </div>
       </div>
 
       {open && (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
-          <div
-            className="panel modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={open.title}
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="panel modal pop" role="dialog" aria-modal="true" aria-label={open.title} onClick={(e) => e.stopPropagation()}>
             <Cover c={open} />
             <div className="modal-body">
-              <span className="case-meta">
-                {open.id} · {services.find((s) => s.key === open.category)?.name}
-              </span>
-              <h3>{open.title}</h3>
-              <p className="muted">{open.summary}</p>
-              <p className="mono" style={{ fontSize: 13 }}>
-                {open.meta}
-              </p>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 6 }}>
+              <span className="caps case-meta">{serviceName(open.category)}</span>
+              <h3 className="comic">{open.title}</h3>
+              <p>{open.summary}</p>
+              <div className="chips" style={{ marginTop: 14 }}>
+                {open.meta.split("·").map((m) => (
+                  <span key={m} className="chip">
+                    {m.trim()}
+                  </span>
+                ))}
+              </div>
+              <div className="btn-row">
                 {open.link && (
                   <a href={open.link} target="_blank" rel="noreferrer" className="btn btn-primary">
                     View project ↗
                   </a>
                 )}
-                <a href="#contact" className="btn" onClick={() => setOpen(null)}>
+                <a href="#contact" className="btn btn-yellow" onClick={() => setOpen(null)}>
                   Start something similar
                 </a>
                 <button className="btn" onClick={() => setOpen(null)}>

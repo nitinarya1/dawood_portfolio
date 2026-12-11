@@ -37,28 +37,28 @@ export const variants: Record<
   operator: {
     label: "The Operator",
     code: "VARIANT 01",
-    hours: "09:00 — 17:00",
-    title: "Team Lead — Onboarding & Operations @ Pazcare",
+    hours: "09:00 – 17:00",
+    title: "Team Lead, Onboarding & Operations @ Pazcare",
     summary:
       "6+ years across InsurTech, B2B SaaS, customer operations and relationship management. I lead a 5-member onboarding team, run end-to-end client onboarding and policy operations, and turn messy workflows into clean, fast, escalation-free journeys.",
   },
   creator: {
     label: "The Creator",
     code: "VARIANT 02",
-    hours: "17:00 — ∞",
+    hours: "17:00 onwards",
     title: "Events · Video · Design · Photo · Social · PR",
     summary:
-      "When the workday clock stops, another timeline starts. I plan and run events, cut videos that hold attention, design graphics, retouch photos, manage social media for brands and handle PR — the same operator discipline, pointed at stories.",
+      "When the workday ends, the second shift starts. I plan and run events, cut videos that hold attention, design graphics, retouch photos, manage social media for brands and handle PR. Same discipline as the day job, pointed at stories.",
   },
 };
 
 export const stats = [
-  { value: 6, suffix: "+", label: "Years across timelines" },
-  { value: 2500, suffix: "+", label: "Onboarding journeys delivered" },
-  { value: 1, prefix: "2 → ", suffix: " day", label: "Onboarding TAT, halved" },
-  { value: 100, suffix: "%", label: "Escalation resolution" },
-  { value: 15, prefix: "₹", suffix: "+ Cr", label: "Client accounts managed" },
-  { value: 5, suffix: "-member", label: "Team led & mentored" },
+  { value: 6, suffix: "+", label: "years in operations" },
+  { value: 2500, suffix: "+", label: "onboarding journeys delivered" },
+  { value: 50, suffix: "%", label: "faster onboarding (2 days → 1)" },
+  { value: 100, suffix: "%", label: "escalations resolved" },
+  { value: 15, prefix: "₹", suffix: "Cr+", label: "in client accounts managed" },
+  { value: 5, suffix: "", label: "people on the team I lead" },
 ];
 
 export type CareerEntry = {
@@ -74,13 +74,13 @@ export type CareerEntry = {
 export const career: CareerEntry[] = [
   {
     company: "Pazcare",
-    role: "Team Lead — Onboarding & Operations",
-    period: "Nov 2023 — Present",
+    role: "Team Lead, Onboarding & Operations",
+    period: "Nov 2023 – Present",
     place: "Bengaluru",
     tag: "InsurTech",
     current: true,
     points: [
-      "Lead and mentor a 5-member onboarding team — workflow, performance, quality and priorities.",
+      "Lead and mentor a 5-member onboarding team: workflow, performance, quality and priorities.",
       "Own 2,500+ client onboarding journeys from first data intake to final Go-Live.",
       "Cut onboarding TAT from 2 days to 1 day through workflow redesign and tighter coordination.",
       "100% escalation resolution by owning complex client issues through cross-functional closure.",
@@ -92,7 +92,7 @@ export const career: CareerEntry[] = [
   {
     company: "FloBiz · myBillBook",
     role: "Senior Onboarding Specialist",
-    period: "Jan 2023 — Nov 2023",
+    period: "Jan 2023 – Nov 2023",
     tag: "B2B SaaS",
     points: [
       "Delivered personalised product onboarding and training for retail, wholesale and distribution businesses.",
@@ -103,10 +103,10 @@ export const career: CareerEntry[] = [
   {
     company: "Udaan",
     role: "Senior Customer Service Manager",
-    period: "Oct 2021 — Nov 2022",
+    period: "Oct 2021 – Nov 2022",
     tag: "B2B Commerce",
     points: [
-      "Owned daily support operations and ticket pipelines — SLA, FCR, CSAT and turnaround time.",
+      "Owned daily support operations and ticket pipelines: SLA, FCR, CSAT and turnaround time.",
       "Handled escalations on B2B payments, credit terms, shipments, inventory and fulfilment.",
       "Worked with logistics, warehousing, category and tech teams to fix systemic issues.",
     ],
@@ -114,7 +114,7 @@ export const career: CareerEntry[] = [
   {
     company: "NoBroker.com",
     role: "Relationship Manager",
-    period: "Mar 2021 — Sep 2021",
+    period: "Mar 2021 – Sep 2021",
     tag: "PropTech",
     points: [
       "Managed premium client accounts, property visits and negotiations.",
@@ -124,7 +124,7 @@ export const career: CareerEntry[] = [
   {
     company: "Cogent E Services",
     role: "Authorized Insurance Verifier",
-    period: "Jul 2019 — Dec 2020",
+    period: "Jul 2019 – Dec 2020",
     tag: "Insurance",
     points: [
       "Verified KYC, policy terms and premiums for Axis Bank customers under IRDAI tele-calling guidelines.",
@@ -136,7 +136,7 @@ export const career: CareerEntry[] = [
 export const education = {
   degree: "Bachelor of Commerce in Computer Application",
   school: "Acharya Nagarjuna University",
-  period: "Jul 2020 — Dec 2023",
+  period: "Jul 2020 – Dec 2023",
 };
 
 export const awards = [
@@ -164,7 +164,7 @@ export const services: {
     name: "Event Management",
     universe: "U-01",
     blurb:
-      "Concept to curtain call — planning, vendors, run-of-show and on-ground execution, with the calm of someone who runs operations for a living.",
+      "Concept to curtain call: planning, vendors, run-of-show and on-ground execution, with the calm of someone who runs operations for a living.",
     deliverables: ["Event planning", "Vendor coordination", "Run-of-show", "On-ground execution"],
     tools: ["Notion", "Google Sheets", "WhatsApp Ops"],
   },
@@ -173,7 +173,7 @@ export const services: {
     name: "Video Editing",
     universe: "U-02",
     blurb:
-      "Reels, event after-movies, brand films and talking-head edits — paced for retention, cut on the beat, graded to feel premium.",
+      "Reels, event after-movies, brand films and talking-head edits. Paced for retention, cut on the beat, graded to feel premium.",
     deliverables: ["Reels & shorts", "Event after-movies", "Brand films", "Colour & sound"],
     tools: ["Premiere Pro", "After Effects", "CapCut"],
   },
@@ -191,7 +191,7 @@ export const services: {
     name: "Photo Editing",
     universe: "U-04",
     blurb:
-      "Retouching, colour grading and batch edits for events, portraits and products — natural, clean, on-brand.",
+      "Retouching, colour grading and batch edits for events, portraits and products. Natural, clean, on-brand.",
     deliverables: ["Retouching", "Colour grading", "Batch event edits", "Product photos"],
     tools: ["Lightroom", "Photoshop", "Snapseed"],
   },
@@ -200,7 +200,7 @@ export const services: {
     name: "Social Media Marketing",
     universe: "U-05",
     blurb:
-      "Content calendars, posting, community and growth — handled end-to-end like an operations pipeline, with numbers reviewed every week.",
+      "Content calendars, posting, community and growth, handled end to end like an operations pipeline, with numbers reviewed every week.",
     deliverables: ["Content calendar", "Account management", "Community", "Insights & reporting"],
     tools: ["Meta Business Suite", "Instagram", "LinkedIn"],
   },
@@ -209,7 +209,7 @@ export const services: {
     name: "Public Relations",
     universe: "U-06",
     blurb:
-      "Story angles, press outreach, launch announcements and reputation care — so the right people hear the right story.",
+      "Story angles, press outreach, launch announcements and reputation care, so the right people hear the right story.",
     deliverables: ["Press outreach", "Launch comms", "Media relations", "Reputation care"],
     tools: ["Press kits", "Media lists", "Email outreach"],
   },
@@ -229,10 +229,10 @@ export const caseFiles: {
   link?: string;
   image?: string;
 }[] = [
-  { id: "CF-101", category: "events", title: "Corporate Offsite", summary: "End-to-end planning and on-ground management for a team offsite — venue, agenda, vendors and run-of-show.", meta: "Planning · Execution" },
+  { id: "CF-101", category: "events", title: "Corporate Offsite", summary: "End-to-end planning and on-ground management for a team offsite: venue, agenda, vendors and run-of-show.", meta: "Planning · Execution" },
   { id: "CF-102", category: "events", title: "Community Meetup", summary: "Hosting, logistics and promotion for a community meetup, from invite list to post-event recap.", meta: "Logistics · Promotion" },
   { id: "CF-201", category: "video", title: "Event After-Movie", summary: "A fast-paced recap film cut from multi-camera event footage, synced to music.", meta: "Edit · Grade · Sound" },
-  { id: "CF-202", category: "video", title: "Reels Series", summary: "A series of short-form vertical videos built for retention — hooks, captions, motion text.", meta: "Short-form · Motion" },
+  { id: "CF-202", category: "video", title: "Reels Series", summary: "A series of short-form vertical videos built for retention: hooks, captions, motion text.", meta: "Short-form · Motion" },
   { id: "CF-301", category: "design", title: "Brand Kit", summary: "Logo usage, colour palette, type and social templates for a consistent brand look.", meta: "Identity · Templates" },
   { id: "CF-302", category: "design", title: "Event Poster Set", summary: "Poster, stories and banner set for an event launch across print and social.", meta: "Print · Social" },
   { id: "CF-401", category: "photo", title: "Event Photo Edit", summary: "Batch colour grading and selective retouching for a full event shoot.", meta: "Batch · Retouch" },
@@ -268,5 +268,14 @@ export const skills = {
     "PR",
     "Storytelling",
     "Content Strategy",
+  ],
+};
+
+// Footer credit for the person who built this site.
+export const credit = {
+  name: "Nitin Arya",
+  links: [
+    { emoji: "🌐", label: "Portfolio", href: "https://nitin-portfolio-mauve.vercel.app" },
+    { emoji: "🐙", label: "GitHub", href: "https://github.com/nitinarya1" },
   ],
 };

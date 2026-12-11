@@ -1,21 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Chakra_Petch, Inter, JetBrains_Mono } from "next/font/google";
+import { Barlow, Barlow_Condensed, Cinzel, Courier_Prime } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const display = Chakra_Petch({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const regal = Cinzel({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-regal", display: "swap" });
+const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
+const caps = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-caps", display: "swap" });
+const mono = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: `${profile.name} — Ops Lead by day, Creator by night`,
   description:
-    "Portfolio of Shaik Dawood Ahmed — Team Lead, Onboarding & Operations at Pazcare, and event manager, video editor, graphic designer, photo editor, social media manager and PR across the multiverse.",
+    "Portfolio of Shaik Dawood Ahmed: Team Lead for Onboarding & Operations at Pazcare, and an event manager, video editor, graphic designer, photo editor, social media manager and PR hand after hours.",
   keywords: [
     "Dawood Ahmed",
     "Operations Team Lead",
@@ -29,29 +25,29 @@ export const metadata: Metadata = {
     "Bengaluru",
   ],
   openGraph: {
-    title: `${profile.name} — Multiverse Portfolio`,
-    description: "Ops Team Lead by day. Events, video, design, photo, social & PR by night.",
+    title: `${profile.name} — Ops Lead by day, Creator by night`,
+    description: "Onboarding & operations lead by day. Events, video, design, photo, social and PR by night.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#040806" },
-    { media: "(prefers-color-scheme: light)", color: "#f2ecdd" },
+    { media: "(prefers-color-scheme: dark)", color: "#07120c" },
+    { media: "(prefers-color-scheme: light)", color: "#07120c" },
   ],
 };
 
-// Runs before paint so the saved / system theme is applied without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();`;
+// Runs before paint so the saved theme (night by default) is applied without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('sda-theme');if(t!=='day'&&t!=='night'){t='night'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="night"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${regal.variable} ${body.variable} ${caps.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

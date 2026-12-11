@@ -1,40 +1,36 @@
 import { awards, education } from "@/data/profile";
-import { MedalIcon } from "./icons";
 import SectionHead from "./SectionHead";
 
 export default function Awards() {
   return (
     <section className="section" id="awards">
-      <div className="container">
-        <SectionHead
-          amber
-          tag="Recognition"
-          title={
-            <>
-              Awards & <span className="amber">education</span>
-            </>
-          }
-        />
-        <div className="awards-grid">
-          {awards.map((a, i) => (
-            <div key={a.title} className="panel panel-hover award reveal" style={{ transitionDelay: `${i * 70}ms` }}>
-              <MedalIcon />
-              <h3>{a.title}</h3>
-              <span className="mono">
-                {a.org} · {a.date}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="panel edu-card reveal">
-          <div>
-            <span className="tag">Education</span>
-            <h3>{education.degree}</h3>
-            <p className="muted" style={{ marginTop: 4 }}>
-              {education.school}
-            </p>
+      <div className="wrap">
+        <SectionHead num="06" title="Medals & Origin" kicker="Recognition and education" />
+        <div className="origin-grid">
+          <div className="panel edu reveal">
+            <span className="caption">{education.period}</span>
+            <p className="comic">{education.school}</p>
+            <p className="muted">{education.degree}</p>
           </div>
-          <span className="chip">{education.period}</span>
+
+          <div className="panel medals reveal" style={{ transitionDelay: "100ms" }}>
+            <h3 className="caps">Awards</h3>
+            <ul>
+              {awards.map((a, k) => (
+                <li key={a.title}>
+                  <span className="burst comic medal-num" aria-hidden>
+                    {k + 1}
+                  </span>
+                  <div>
+                    <strong>{a.title}</strong>
+                    <span className="muted">
+                      {a.org} · {a.date}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

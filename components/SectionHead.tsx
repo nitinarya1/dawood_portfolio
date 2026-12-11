@@ -1,19 +1,11 @@
-export default function SectionHead({
-  tag,
-  title,
-  sub,
-  amber = false,
-}: {
-  tag: string;
-  title: React.ReactNode;
-  sub?: string;
-  amber?: boolean;
-}) {
+export default function SectionHead({ num, title, kicker }: { num: string; title: string; kicker?: string }) {
   return (
     <div className="section-head reveal">
-      <span className={`tag${amber ? " amber" : ""}`}>{tag}</span>
-      <h2 className="section-title">{title}</h2>
-      {sub && <p className="section-sub">{sub}</p>}
+      <span className="issue-tag">File №{num}</span>
+      <div className="section-title-row">
+        <h2 className="title-pop section-title">{title}</h2>
+        {kicker && <span className="caps section-kicker">{kicker}</span>}
+      </div>
     </div>
   );
 }

@@ -6,38 +6,40 @@ import SectionHead from "./SectionHead";
 
 const SHOW = 4;
 
-function Entry({ c, branch }: { c: CareerEntry; branch: number }) {
+function Job({ c, k, branch }: { c: CareerEntry; k: number; branch: number }) {
   const [more, setMore] = useState(false);
   const points = more ? c.points : c.points.slice(0, SHOW);
 
   return (
-    <li className="tl-item reveal">
-      <span className={`tl-node${c.current ? " current" : ""}`} aria-hidden />
-      <article className="panel panel-hover tl-card">
-        <div className="tl-head">
+    <li className="job reveal">
+      {c.current && <span className="burst comic now-sticker">Now!</span>}
+      <article className="panel" style={{ transform: `rotate(${k % 2 ? 0.4 : -0.4}deg)` }}>
+        <div className="strip">
           <div>
-            <h3>{c.company}</h3>
-            <div className="tl-role">
+            <span className="job-branch">Branch {String(branch).padStart(2, "0")}</span>
+            <h3 className="comic">{c.company}</h3>
+            <p className="caps job-role">
               {c.role}
-              {c.place ? ` · ${c.place}` : ""}
-            </div>
+              {c.place ? <span className="faint"> · {c.place}</span> : null}
+            </p>
           </div>
-          <div className="tl-chips">
-            <span className="chip">Branch {String(branch).padStart(2, "0")}</span>
-            <span className="chip">{c.tag}</span>
-            <span className={`chip${c.current ? " green" : ""}`}>{c.period}</span>
-          </div>
+          <span className="caption">{c.period}</span>
         </div>
-        <ul>
-          {points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-        {c.points.length > SHOW && (
-          <button className="tl-more" onClick={() => setMore((m) => !m)} aria-expanded={more}>
-            {more ? "Show less ↑" : `Show ${c.points.length - SHOW} more ↓`}
-          </button>
-        )}
+        <div className="job-body">
+          <ul className="bullets">
+            {points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <div className="chips">
+            <span className="chip">{c.tag}</span>
+          </div>
+          {c.points.length > SHOW && (
+            <button className="btn btn-sm job-more" onClick={() => setMore((m) => !m)} aria-expanded={more}>
+              {more ? "Show less ↑" : `${c.points.length - SHOW} more ↓`}
+            </button>
+          )}
+        </div>
       </article>
     </li>
   );
@@ -45,20 +47,12 @@ function Entry({ c, branch }: { c: CareerEntry; branch: number }) {
 
 export default function CareerTimeline() {
   return (
-    <section className="section" id="timeline">
-      <div className="container">
-        <SectionHead
-          tag="The prime timeline"
-          title={
-            <>
-              Every branch that <em>led here</em>
-            </>
-          }
-          sub="From insurance verification to leading onboarding at an InsurTech. Each stop added something new."
-        />
-        <ol className="tl" style={{ listStyle: "none", margin: 0 }}>
-          {career.map((c, i) => (
-            <Entry key={c.company} c={c} branch={career.length - i} />
+    <section className="section" id="work">
+      <div className="wrap">
+        <SectionHead num="02" title="The Sacred Timeline" kicker="Every branch that led here" />
+        <ol className="career">
+          {career.map((c, k) => (
+            <Job key={c.company} c={c} k={k} branch={career.length - k} />
           ))}
         </ol>
       </div>

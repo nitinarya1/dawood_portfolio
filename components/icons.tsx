@@ -61,14 +61,3 @@ export function ServiceIcon({ k }: { k: ServiceKey }) {
       );
   }
 }
-
-export function MedalIcon() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="award-medal">
-      <path d="M16 4l6 12M32 4l-6 12" strokeLinecap="round" />
-      <circle cx="24" cy="29" r="13" />
-      <circle cx="24" cy="29" r="9" strokeDasharray="2 3" />
-      <path d="M24 23l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="currentColor" />
-    </svg>
-  );
-}

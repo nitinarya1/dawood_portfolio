@@ -1,5 +1,5 @@
 import RevealObserver from "@/components/RevealObserver";
-import Navbar from "@/components/Navbar";
+import Masthead from "@/components/Masthead";
 import Hero from "@/components/Hero";
 import DayTimelines from "@/components/DayTimelines";
 import CareerTimeline from "@/components/CareerTimeline";
@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <RevealObserver />
-      <Navbar />
+      <Masthead />
       <main>
         <Hero />
         <DayTimelines />

@@ -1,29 +1,31 @@
+import BootSequence from "@/components/BootSequence";
 import RevealObserver from "@/components/RevealObserver";
 import Masthead from "@/components/Masthead";
 import Hero from "@/components/Hero";
-import DayTimelines from "@/components/DayTimelines";
-import CareerTimeline from "@/components/CareerTimeline";
-import Services from "@/components/Services";
-import Skills from "@/components/Skills";
+import DayMonitor from "@/components/DayMonitor";
+import SacredTimeline from "@/components/SacredTimeline";
+import InfinityStones from "@/components/InfinityStones";
+import Abilities from "@/components/Abilities";
 import CaseFiles from "@/components/CaseFiles";
-import Awards from "@/components/Awards";
-import Contact from "@/components/Contact";
+import Commendations from "@/components/Commendations";
+import TimeDoor from "@/components/TimeDoor";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
+      <BootSequence />
       <RevealObserver />
       <Masthead />
       <main>
         <Hero />
-        <DayTimelines />
-        <CareerTimeline />
-        <Services />
-        <Skills />
+        <DayMonitor />
+        <SacredTimeline />
+        <InfinityStones />
+        <Abilities />
         <CaseFiles />
-        <Awards />
-        <Contact />
+        <Commendations />
+        <TimeDoor />
       </main>
       <Footer />
     </>

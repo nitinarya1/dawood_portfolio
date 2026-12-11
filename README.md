@@ -6,14 +6,16 @@ Built with **Next.js 16 (App Router) · React 19 · TypeScript** and plain CSS. 
 
 ## Features
 
-- **Dark and light themes.** Follows the system theme first, then remembers your choice.
-- **Hero** with profile photo, a typed role cycler, and a **variant switch** between *The Operator* (09–17) and *The Creator* (after hours). A badge on the photo shows live Bengaluru time.
-- **Metric counters** from the resume that count up once.
-- **"One day · two timelines"**: a 24-hour bar splitting the 9–5 from the side hustle, with a live "now" marker.
-- **Career timeline** with expandable highlights.
-- **Six creative services**, **skills by timeline**, **filterable case files** with a detail modal, and **awards & education**.
-- **Contact**: a terminal that types out contact details once, plus a form that opens the visitor's email app with the message filled in.
-- **Calm motion**: sections fade in once as you scroll, cards lift on hover. Respects `prefers-reduced-motion`.
+- **Two palettes**: *Archive* (amber CRT terminals, the default) and *Variant* (green & gold). The choice is remembered.
+- **Terminal boot sequence**: a short boot that runs once per browser session. Any key or click skips it. It's skipped entirely for `prefers-reduced-motion`.
+- **Variant dossier hero**: a mugshot with a height chart, a "Not pruned" stamp, live Bengaluru time, a typed role cycler, recorded deviations, and an *Operator / Creator* switch. A glowing multiverse of branching timelines runs behind it.
+- **Temporal readings**: metric counters from the resume that count up once.
+- **Temporal monitor**: a CRT screen showing the day as a Sacred Timeline that branches at 17:00. Drag the scrubber to see which timeline is active at any hour.
+- **Sacred Timeline**: the career as nexus events along a glowing strand, from the present back to the origin point.
+- **Infinity Stones**: each creative service is paired with a stone (Space = Events, Reality = Video, Soul = Design, Time = Photo, Power = Social, Mind = PR) in an evidence drawer. Selecting a stone shows its details and can filter the case files.
+- **Case files**: manila folders, filterable by stone, that open into a dossier.
+- **Commendations** (awards and education), and a **Time Door** contact section with a controller-style form that opens the visitor's email app.
+- Responsive down to small phones, and respects `prefers-reduced-motion`.
 
 ## Run locally
 
@@ -28,6 +30,7 @@ npm run build && npm start
 All text, links, metrics, the career timeline, services, skills and case files live in **`data/profile.ts`**.
 
 - **Case files** are sample slots that describe each kind of work. Replace them with real projects: add a `link`, and optionally an `image` such as `/work/my-event.jpg` (put the file in `public/work/`).
+- **Stones**: the stone paired with each service (name, colours, one-line power, gem shape) is in `stones`.
 - **Tools** listed under each creative service are a starting point. Edit them to match the software actually used.
 - **Phone / WhatsApp**: set `profile.phone` to show it in the contact terminal.
 - **Profile photo**: replace `public/dawood.jpg` (keep the name, or change `profile.photo`).

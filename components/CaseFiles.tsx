@@ -1,46 +1,50 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { caseFiles, services, type ServiceKey } from "@/data/profile";
+import { caseFiles, services, stones, type ServiceKey } from "@/data/profile";
+import { Barcode, Gem } from "./art";
 import { ServiceIcon } from "./icons";
+import { FILTER_EVENT } from "./InfinityStones";
 import SectionHead from "./SectionHead";
 
 type Filter = "all" | ServiceKey;
 type CaseFile = (typeof caseFiles)[number];
 
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "events", label: "Events" },
-  { key: "video", label: "Video" },
-  { key: "design", label: "Design" },
-  { key: "photo", label: "Photo" },
-  { key: "social", label: "Social" },
-  { key: "pr", label: "PR" },
-];
-
-const COVER: Record<ServiceKey, { c: string; icon: string }> = {
-  events: { c: "var(--gold)", icon: "#1b1206" },
-  video: { c: "var(--green)", icon: "#ffffff" },
-  design: { c: "var(--panel-2)", icon: "var(--ink)" },
-  photo: { c: "var(--gold)", icon: "#1b1206" },
-  social: { c: "var(--green)", icon: "#ffffff" },
-  pr: { c: "var(--panel-2)", icon: "var(--ink)" },
+const serviceName = (k: ServiceKey) => services.find((s) => s.key === k)?.name ?? k;
+const SHORT: Record<ServiceKey, string> = {
+  events: "Events",
+  video: "Video",
+  design: "Design",
+  photo: "Photo",
+  social: "Social",
+  pr: "PR",
 };
 
-const serviceName = (k: ServiceKey) => services.find((s) => s.key === k)?.name ?? k;
-
-function Cover({ c }: { c: CaseFile }) {
-  const look = COVER[c.category];
+function Folder({ c, onOpen }: { c: CaseFile; onOpen: () => void }) {
+  const st = stones[c.category];
   return (
-    <div className="case-cover" style={{ ["--c" as string]: look.c, color: look.icon }}>
-      {c.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={c.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      ) : (
-        <ServiceIcon k={c.category} />
-      )}
-      <span className="caption">File {c.id}</span>
-    </div>
+    <button className="folder" onClick={onOpen} style={{ ["--c" as string]: st.color }}>
+      <span className="folder-tab mono">{c.id}</span>
+      <span className="folder-paper">
+        <span className="folder-top mono">
+          <i className="dot" aria-hidden /> {st.name} · {serviceName(c.category)}
+        </span>
+        {c.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={c.image} alt="" className="folder-img" />
+        ) : (
+          <span className="folder-icon" aria-hidden>
+            <ServiceIcon k={c.category} />
+          </span>
+        )}
+        <span className="folder-title">{c.title}</span>
+        <span className="folder-sum">{c.summary}</span>
+        <span className="folder-foot mono">
+          <span>{c.meta}</span>
+          <span className="open">Open file →</span>
+        </span>
+      </span>
+    </button>
   );
 }
 
@@ -50,78 +54,118 @@ export default function CaseFiles() {
   const list = filter === "all" ? caseFiles : caseFiles.filter((c) => c.category === filter);
 
   useEffect(() => {
+    const onFilter = (e: Event) => setFilter((e as CustomEvent<ServiceKey>).detail);
+    window.addEventListener(FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(FILTER_EVENT, onFilter);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
     <section className="section" id="cases">
       <div className="wrap">
-        <SectionHead num="05" title="Case Files" kicker="The kind of briefs I take on" />
+        <SectionHead
+          file="File 05 · Case files"
+          title="Briefs from the branch"
+          kicker="The kinds of jobs this variant takes on after hours. Filter by stone."
+        />
 
         <div className="reveal">
-          <div className="tabs" role="tablist" aria-label="Filter case files">
-            {FILTERS.map((f) => (
-              <button key={f.key} role="tab" aria-selected={filter === f.key} className="tab" onClick={() => setFilter(f.key)}>
-                {f.label}
+          <div className="filters" role="tablist" aria-label="Filter case files by stone">
+            <button role="tab" aria-selected={filter === "all"} onClick={() => setFilter("all")}>
+              All files
+            </button>
+            {services.map((s) => (
+              <button
+                key={s.key}
+                role="tab"
+                aria-selected={filter === s.key}
+                onClick={() => setFilter(s.key)}
+                style={{ ["--c" as string]: stones[s.key].color }}
+              >
+                <i className="dot" aria-hidden /> {SHORT[s.key]}
               </button>
             ))}
           </div>
 
-          <div className="cases-grid">
+          <div className="folders">
             {list.map((c) => (
-              <button key={`${filter}-${c.id}`} className="panel panel-hover case pop" onClick={() => setOpen(c)}>
-                <Cover c={c} />
-                <div className="case-body">
-                  <span className="caps case-meta">
-                    {serviceName(c.category)} · {c.meta}
-                  </span>
-                  <h3 className="comic">{c.title}</h3>
-                  <p className="muted">{c.summary}</p>
-                </div>
-              </button>
+              <Folder key={`${filter}-${c.id}`} c={c} onOpen={() => setOpen(c)} />
             ))}
           </div>
 
-          <p className="cases-note">
-            <span className="caps">Got a brief like these? </span>
-            <a href="#contact" className="link-pop">
-              Tell me about it
-            </a>
+          <p className="cases-note mono">
+            Have a brief like these? <a href="#contact">Send it through a time door →</a>
           </p>
         </div>
       </div>
 
       {open && (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
-          <div className="panel modal pop" role="dialog" aria-modal="true" aria-label={open.title} onClick={(e) => e.stopPropagation()}>
-            <Cover c={open} />
-            <div className="modal-body">
-              <span className="caps case-meta">{serviceName(open.category)}</span>
-              <h3 className="comic">{open.title}</h3>
+          <div
+            className="dossier"
+            role="dialog"
+            aria-modal="true"
+            aria-label={open.title}
+            onClick={(e) => e.stopPropagation()}
+            style={{ ["--c" as string]: stones[open.category].color }}
+          >
+            <div className="dossier-head mono">
+              <span>Case file {open.id}</span>
+              <button className="dossier-x" onClick={() => setOpen(null)} aria-label="Close file">
+                ✕
+              </button>
+            </div>
+            <div className="dossier-body">
+              <Gem
+                id={`gem-modal-${open.id}`}
+                color={stones[open.category].color}
+                glow={stones[open.category].glow}
+                sides={stones[open.category].sides}
+                stretch={stones[open.category].stretch}
+                size={72}
+                className="dossier-gem"
+              />
+              <span className="mono dossier-kind">
+                {stones[open.category].name} · {serviceName(open.category)}
+              </span>
+              <h3 className="dossier-title">{open.title}</h3>
               <p>{open.summary}</p>
-              <div className="chips" style={{ marginTop: 14 }}>
-                {open.meta.split("·").map((m) => (
-                  <span key={m} className="chip">
-                    {m.trim()}
-                  </span>
-                ))}
-              </div>
+              <dl className="dossier-meta mono">
+                <div>
+                  <dt>Scope</dt>
+                  <dd>{open.meta}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Open for new briefs</dd>
+                </div>
+              </dl>
+              <span className="stamp dossier-stamp" aria-hidden>
+                Open
+                <br />
+                for briefs
+              </span>
               <div className="btn-row">
                 {open.link && (
-                  <a href={open.link} target="_blank" rel="noreferrer" className="btn btn-primary">
+                  <a href={open.link} target="_blank" rel="noreferrer" className="btn btn-dark">
                     View project ↗
                   </a>
                 )}
-                <a href="#contact" className="btn btn-yellow" onClick={() => setOpen(null)}>
-                  Start something similar
+                <a href="#contact" className="btn btn-dark" onClick={() => setOpen(null)}>
+                  Start something similar →
                 </a>
-                <button className="btn" onClick={() => setOpen(null)}>
-                  Close ✕
-                </button>
               </div>
+              <Barcode value={open.id + open.title} className="barcode dossier-code" />
             </div>
           </div>
         </div>

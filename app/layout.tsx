@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed, Cinzel, Courier_Prime } from "next/font/google";
+import { Barlow, Big_Shoulders, IBM_Plex_Mono, VT323 } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const regal = Cinzel({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-regal", display: "swap" });
+const display = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-display", display: "swap", adjustFontFallback: false });
 const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
-const caps = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-caps", display: "swap" });
-const mono = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono", display: "swap" });
+const crt = VT323({ subsets: ["latin"], weight: ["400"], variable: "--font-crt", display: "swap" });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Ops Lead by day, Creator by night`,
+  title: `${profile.name} · Variant File ${profile.timelineRef}`,
   description:
-    "Portfolio of Shaik Dawood Ahmed: Team Lead for Onboarding & Operations at Pazcare, and an event manager, video editor, graphic designer, photo editor, social media manager and PR hand after hours.",
+    "Portfolio of Shaik Dawood Ahmed: Team Lead for Onboarding & Operations at Pazcare on the prime timeline, and an event manager, video editor, graphic designer, photo editor, social media manager and PR hand on the branch.",
   keywords: [
     "Dawood Ahmed",
     "Operations Team Lead",
@@ -25,32 +25,33 @@ export const metadata: Metadata = {
     "Bengaluru",
   ],
   openGraph: {
-    title: `${profile.name} — Ops Lead by day, Creator by night`,
-    description: "Onboarding & operations lead by day. Events, video, design, photo, social and PR by night.",
+    title: `${profile.name} · Variant File ${profile.timelineRef}`,
+    description: "Onboarding & operations lead on the prime timeline. Events, video, design, photo, social and PR on the branch.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07120c" },
-    { media: "(prefers-color-scheme: light)", color: "#07120c" },
-  ],
+  themeColor: "#0c0906",
 };
 
-// Runs before paint so the saved theme (night by default) is applied without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('sda-theme');if(t!=='day'&&t!=='night'){t='night'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
+/**
+ * Runs before paint:
+ * - applies the saved palette ("tva" amber by default, or "variant" green & gold);
+ * - marks the page for the short terminal boot sequence once per browser session.
+ */
+const preload = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('sda-theme');if(t!=='tva'&&t!=='variant'){t='tva'}d.setAttribute('data-theme',t);var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('sda-boot')){d.setAttribute('data-boot','on')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      data-theme="night"
+      data-theme="tva"
       suppressHydrationWarning
-      className={`${regal.variable} ${body.variable} ${caps.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${crt.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: preload }} />
       </head>
       <body>{children}</body>
     </html>

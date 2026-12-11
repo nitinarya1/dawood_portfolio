@@ -65,6 +65,10 @@ export type CareerEntry = {
   company: string;
   role: string;
   period: string;
+  /** Year the branch started, shown on the timeline node. */
+  year: string;
+  /** One line describing this nexus event. */
+  nexus: string;
   place?: string;
   tag: string;
   current?: boolean;
@@ -74,6 +78,8 @@ export type CareerEntry = {
 export const career: CareerEntry[] = [
   {
     company: "Pazcare",
+    year: "2023",
+    nexus: "Stepped into leadership: took the onboarding desk at an InsurTech and made it twice as fast.",
     role: "Team Lead, Onboarding & Operations",
     period: "Nov 2023 – Present",
     place: "Bengaluru",
@@ -91,6 +97,8 @@ export const career: CareerEntry[] = [
   },
   {
     company: "FloBiz · myBillBook",
+    year: "2023",
+    nexus: "Crossed into B2B SaaS: product onboarding, data migrations, early-churn defence.",
     role: "Senior Onboarding Specialist",
     period: "Jan 2023 – Nov 2023",
     tag: "B2B SaaS",
@@ -102,6 +110,8 @@ export const career: CareerEntry[] = [
   },
   {
     company: "Udaan",
+    year: "2021",
+    nexus: "Scaled up: ran a full support operation for a B2B commerce marketplace.",
     role: "Senior Customer Service Manager",
     period: "Oct 2021 – Nov 2022",
     tag: "B2B Commerce",
@@ -113,6 +123,8 @@ export const career: CareerEntry[] = [
   },
   {
     company: "NoBroker.com",
+    year: "2021",
+    nexus: "Branched into relationships: premium accounts, negotiations, targets.",
     role: "Relationship Manager",
     period: "Mar 2021 – Sep 2021",
     tag: "PropTech",
@@ -123,6 +135,8 @@ export const career: CareerEntry[] = [
   },
   {
     company: "Cogent E Services",
+    year: "2019",
+    nexus: "Timeline origin: insurance verification under IRDAI guidelines.",
     role: "Authorized Insurance Verifier",
     period: "Jul 2019 – Dec 2020",
     tag: "Insurance",
@@ -214,6 +228,72 @@ export const services: {
     tools: ["Press kits", "Media lists", "Email outreach"],
   },
 ];
+
+/**
+ * Each creative service is paired with one Infinity Stone.
+ * `color` is the stone's core colour, `glow` its light edge (used for highlights and glows).
+ */
+export type StoneKey = "space" | "reality" | "soul" | "time" | "power" | "mind";
+
+export const stones: Record<
+  ServiceKey,
+  { key: StoneKey; name: string; color: string; glow: string; power: string; sides: number; stretch: number }
+> = {
+  events: {
+    key: "space",
+    name: "Space Stone",
+    color: "#2f7bff",
+    glow: "#9cc9ff",
+    power: "Bends space. Venues, vendors and two hundred guests end up exactly where they should be.",
+    sides: 6,
+    stretch: 1,
+  },
+  video: {
+    key: "reality",
+    name: "Reality Stone",
+    color: "#e3263b",
+    glow: "#ff9aa5",
+    power: "Rewrites reality one cut at a time. Raw footage goes in, a story comes out.",
+    sides: 10,
+    stretch: 0.82,
+  },
+  design: {
+    key: "soul",
+    name: "Soul Stone",
+    color: "#ff7a1a",
+    glow: "#ffc48f",
+    power: "Finds the soul of a brand and keeps it the same on every poster, post and slide.",
+    sides: 12,
+    stretch: 1.18,
+  },
+  photo: {
+    key: "time",
+    name: "Time Stone",
+    color: "#21b45c",
+    glow: "#9df0bd",
+    power: "Freezes a moment, then fixes the light, the colour and the stray hair in it.",
+    sides: 8,
+    stretch: 1,
+  },
+  social: {
+    key: "power",
+    name: "Power Stone",
+    color: "#8b3dff",
+    glow: "#cfa8ff",
+    power: "Raw amplification. Calendars, consistency and community turn a quiet account into a loud one.",
+    sides: 8,
+    stretch: 1.3,
+  },
+  pr: {
+    key: "mind",
+    name: "Mind Stone",
+    color: "#f5c400",
+    glow: "#fff08a",
+    power: "Changes how people think about you. The right story, to the right people, at the right time.",
+    sides: 6,
+    stretch: 1.35,
+  },
+};
 
 /**
  * Case files for the showcase grid.

@@ -2,19 +2,27 @@
 
 import { useEffect, useState } from "react";
 
-/** Current time in Bengaluru (IST), updated every 30 s. Null until mounted (avoids hydration mismatch). */
-export function useIstTime() {
+const readIst = () => {
+  const d = new Date();
+  return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+};
+
+/** Current time in Bengaluru (IST). Null until mounted, which avoids a hydration mismatch. */
+export function useIstTime(everyMs = 30000) {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    const read = () => {
-      const d = new Date();
-      return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+    const first = setTimeout(() => setNow(readIst()));
+    const id = setInterval(() => setNow(readIst()), everyMs);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
     };
-    setNow(read());
-    const id = setInterval(() => setNow(read()), 30000);
-    return () => clearInterval(id);
-  }, []);
+  }, [everyMs]);
   return now;
 }
 
-export const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+const pad = (n: number) => String(n).padStart(2, "0");
+export const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+export const hhmmss = (d: Date) => `${hhmm(d)}:${pad(d.getSeconds())}`;
+/** 13.5 → "13:30" */
+export const fromHours = (h: number) => `${pad(Math.floor(h) % 24)}:${pad(Math.round((h % 1) * 60))}`;
